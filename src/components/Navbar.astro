@@ -1,0 +1,115 @@
+---
+// Componente de navegación
+---
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-content">
+      <!-- Logo -->
+      <a href="#inicio" class="navbar-logo">
+        <div class="navbar-logo-icon">SD</div>
+        <span class="navbar-brand">Sendero Del Dharma</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="navbar-nav-desktop">
+        <!-- <a href="#inicio">Inicio</a> -->
+        <a href="#servicios">Servicios</a>
+        <a href="#formaciones">Formaciones</a>
+        <a href="#yoga">Yoga</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="navbar-cta-desktop">
+        <a 
+          href="https://wa.me/5493794262547?text=Hola%20Amalia,%20me%20interesa%20conocer%20más%20sobre%20tus%20servicios" 
+          target="_blank" 
+          rel="noopener noreferrer"
+        >
+          Consultar
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button 
+        id="mobile-menu-button"
+        class="navbar-mobile-btn"
+        aria-label="Abrir menú"
+      >
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div id="mobile-menu" class="navbar-mobile-menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#formaciones">Formaciones</a>
+    <a href="#yoga">Yoga</a>
+    <a href="#contacto">Contacto</a>
+    <div class="navbar-mobile-cta">
+      <a 
+        href="https://wa.me/5493794262547?text=Hola%20Amalia,%20me%20interesa%20conocer%20más%20sobre%20tus%20servicios" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        Consultar
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+  }
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = anchor.getAttribute('href');
+      if (href) {
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    });
+  });
+
+  // Navbar background on scroll
+  window.addEventListener('scroll', () => {
+    const navbar = document.querySelector('.navbar') as HTMLElement;
+    if (navbar) {
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+      } else {
+        navbar.style.background = 'rgba(255, 255, 255, 0.9)';
+        navbar.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+      }
+    }
+  });
+</script>
